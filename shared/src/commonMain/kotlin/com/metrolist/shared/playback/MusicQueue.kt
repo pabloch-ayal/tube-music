@@ -113,13 +113,31 @@ class MusicQueue {
     ) {
         queueIdentity = Any()
         this.recommendationsSongsOnly = recommendationsSongsOnly
-        val playableSongs = songs.filterNot { it.isUnavailable }
+        val selectedIndex = startIndex.coerceIn(-1, songs.lastIndex)
+        val rawPlayable = songs.filterNot { it.isUnavailable }
+        val rawPlayableIndex = if (selectedIndex < 0) -1 else songs.take(selectedIndex).count { !it.isUnavailable }.coerceAtMost(rawPlayable.lastIndex)
+
+        val (playableSongs, playableIndex) =
+            if (rawPlayableIndex in rawPlayable.indices) {
+                val firstSong = rawPlayable[rawPlayableIndex]
+                val currentArtists = firstSong.artists.map { it.name.trim().lowercase() }.toSet()
+                val others = rawPlayable.filterIndexed { i, _ -> i != rawPlayableIndex }
+                if (currentArtists.isNotEmpty()) {
+                    val (sameArtist, different) = others.partition { s ->
+                        s.artists.any { it.name.trim().lowercase() in currentArtists }
+                    }
+                    (listOf(firstSong) + sameArtist + different) to 0
+                } else {
+                    rawPlayable to rawPlayableIndex
+                }
+            } else {
+                rawPlayable to rawPlayableIndex
+            }
+
         originalEntries = playableSongs.map { Entry(nextEntryKey++, it) }
         displayedEntries = originalEntries
         isShuffled = false
-        val selectedIndex = startIndex.coerceIn(-1, songs.lastIndex)
-        val playableIndex = if (selectedIndex < 0) -1 else songs.take(selectedIndex).count { !it.isUnavailable }
-        publishItems(playableIndex.coerceAtMost(playableSongs.lastIndex))
+        publishItems(playableIndex)
     }
 
     internal fun syncQueue(

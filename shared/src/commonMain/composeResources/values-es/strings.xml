@@ -967,7 +967,7 @@
     <string name="device_connect_server_port_auto_active">Auto (%1$d)</string>
     <!-- Crash report -->
     <!-- Side Menu -->
-    <string name="side_menu_welcome">Bienvenido a Metrolist</string>
+    <string name="side_menu_welcome">Bienvenido a Tube Music</string>
     <!-- Android UI strings -->
     <string name="action_cannot_be_undone">Esta acción no se puede deshacer.</string>
     <string name="add">Añadir</string>
@@ -1661,7 +1661,7 @@
     <string name="onboarding_migration_description">Encontramos una base de datos independiente de Metrolist. Migre las listas de reproducción, el historial, los me gusta y los datos de la biblioteca en su lugar. Puede recuperar la base de datos original si la migración falla.</string>
     <string name="onboarding_migration_complete_title">Tu cuenta fue migrada</string>
     <string name="onboarding_migration_complete_description">Tu cuenta, listas de reproducción, historial, me gusta y datos de la biblioteca están listos en esta versión de Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Ayuda a mejorar Metrolist</string>
+    <string name="onboarding_crash_reports_title">Ayuda a mejorar Tube Music</string>
     <string name="onboarding_crash_reports_description">Comparta diagnósticos opcionales a través de Sentry para ayudarnos a encontrar y solucionar problemas. Puedes cambiar esto en cualquier momento en Configuración.</string>
     <string name="onboarding_notifications_title">Permitir notificaciones</string>
     <string name="onboarding_notifications_description">Activa las alertas de reproducción y descargas.</string>
@@ -1678,7 +1678,7 @@
     <string name="onboarding_finish_description">La configuración ha finalizado. Empieza a escuchar, o trae contigo tu cuenta y tus datos.</string>
     <string name="finish">Finalizar</string>
     <string name="onboarding_restore_backup">Restaurar copia de seguridad</string>
-    <string name="onboarding_settings_hint">Abre la configuración en el menú superior derecho para personalizar Metrolist.</string>
+    <string name="onboarding_settings_hint">Abre la configuración en el menú superior derecho para personalizar Tube Music.</string>
     <string name="onboarding_no_saved_accounts">No se encontraron cuentas vinculadas.</string>
     <string name="onboarding_account_picture">Foto de perfil de %1$s</string>
     <string name="migrated">Migrado</string>
