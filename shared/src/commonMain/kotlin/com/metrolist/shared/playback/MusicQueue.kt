@@ -187,9 +187,18 @@ class MusicQueue {
         return song
     }
 
+    private fun prioritizeSameArtist(songs: List<SongItem>): List<SongItem> {
+        val currentArtists = currentItem()?.artists?.map { it.name.trim().lowercase() }?.toSet().orEmpty()
+        if (currentArtists.isEmpty()) return songs
+        val (sameArtist, others) = songs.partition { song ->
+            song.artists.any { it.name.trim().lowercase() in currentArtists }
+        }
+        return sameArtist + others
+    }
+
     fun appendPage(songs: List<SongItem>) {
         if (songs.isEmpty()) return
-        val entries = songs.filterNot { it.isUnavailable }.map { Entry(nextEntryKey++, it) }
+        val entries = prioritizeSameArtist(songs.filterNot { it.isUnavailable }).map { Entry(nextEntryKey++, it) }
         originalEntries = originalEntries + entries
         displayedEntries =
             if (isShuffled) {
@@ -315,7 +324,7 @@ class MusicQueue {
     fun replaceUpcomingQueue(songs: List<SongItem>) {
         val prefix = displayedEntries.take((_currentIndex.value + 1).coerceAtLeast(0))
         val retained = prefix.toSet()
-        val entries = songs.filterNot { it.isUnavailable }.map { Entry(nextEntryKey++, it) }
+        val entries = prioritizeSameArtist(songs.filterNot { it.isUnavailable }).map { Entry(nextEntryKey++, it) }
         displayedEntries = prefix + entries
         originalEntries = originalEntries.filter { it in retained } + entries
         publishItems()
