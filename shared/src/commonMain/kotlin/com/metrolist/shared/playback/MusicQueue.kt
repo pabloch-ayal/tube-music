@@ -120,7 +120,11 @@ class MusicQueue {
         val (playableSongs, playableIndex) =
             if (rawPlayableIndex in rawPlayable.indices) {
                 val firstSong = rawPlayable[rawPlayableIndex]
-                val currentArtists = firstSong.artists.map { it.name.trim().lowercase() }.toSet()
+                val genericLabels = setOf("canción", "cancion", "song", "video", "vídeo", "")
+                val currentArtists = firstSong.artists
+                    .map { it.name.trim().lowercase() }
+                    .filter { it !in genericLabels }
+                    .toSet()
                 val others = rawPlayable.filterIndexed { i, _ -> i != rawPlayableIndex }
                 if (currentArtists.isNotEmpty()) {
                     val (sameArtist, different) = others.partition { s ->
@@ -206,7 +210,12 @@ class MusicQueue {
     }
 
     private fun prioritizeSameArtist(songs: List<SongItem>): List<SongItem> {
-        val currentArtists = currentItem()?.artists?.map { it.name.trim().lowercase() }?.toSet().orEmpty()
+        val genericLabels = setOf("canción", "cancion", "song", "video", "vídeo", "")
+        val currentArtists = currentItem()?.artists
+            ?.map { it.name.trim().lowercase() }
+            ?.filter { it !in genericLabels }
+            ?.toSet()
+            .orEmpty()
         if (currentArtists.isEmpty()) return songs
         val (sameArtist, others) = songs.partition { song ->
             song.artists.any { it.name.trim().lowercase() in currentArtists }
