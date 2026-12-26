@@ -209,16 +209,44 @@ class MusicQueue {
         return song
     }
 
+    private fun normalizeArtistName(raw: String): String {
+        var s = raw.trim().lowercase()
+        val suffixes = listOf(" vevo", " tv", " oficial", " official", " topic", " music", " canal", " channel")
+        for (suf in suffixes) {
+            if (s.endsWith(suf)) s = s.removeSuffix(suf).trim()
+        }
+        return s
+    }
+
     private fun prioritizeSameArtist(songs: List<SongItem>): List<SongItem> {
         val genericLabels = setOf("canción", "cancion", "song", "video", "vídeo", "")
-        val currentArtists = currentItem()?.artists
-            ?.map { it.name.trim().lowercase() }
+        var targetArtists = currentItem()?.artists
+            ?.map { normalizeArtistName(it.name) }
             ?.filter { it !in genericLabels }
             ?.toSet()
             .orEmpty()
-        if (currentArtists.isEmpty()) return songs
+
+        // Si la canción actual viene etiquetada genéricamente como "Canción",
+        // tomamos el primer artista válido de la cola entrante.
+        if (targetArtists.isEmpty()) {
+            val fallback = songs.firstOrNull { s ->
+                s.artists.any { normalizeArtistName(it.name) !in genericLabels }
+            }
+            targetArtists = fallback?.artists
+                ?.map { normalizeArtistName(it.name) }
+                ?.filter { it !in genericLabels }
+                ?.toSet()
+                .orEmpty()
+        }
+
+        if (targetArtists.isEmpty()) return songs
         val (sameArtist, others) = songs.partition { song ->
-            song.artists.any { it.name.trim().lowercase() in currentArtists }
+            song.artists.any { artist ->
+                val n = normalizeArtistName(artist.name)
+                n !in genericLabels && targetArtists.any { t ->
+                    n == t || n.contains(t) || t.contains(n)
+                }
+            }
         }
         return sameArtist + others
     }
