@@ -154,7 +154,7 @@ class MusicQueue {
         val playableIndex = if (index < 0) -1 else songs.take(index).count { !it.isUnavailable }.coerceAtMost(playableSongs.lastIndex)
         val current = _items.value
         if (playableSongs.take(current.size) == current) {
-            addToQueue(playableSongs.drop(current.size))
+            addToQueue(prioritizeSameArtist(playableSongs.drop(current.size)))
             skipTo(playableIndex)
         } else {
             val wasShuffled = isShuffled && persistentShuffle
