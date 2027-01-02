@@ -616,7 +616,7 @@ fun MetrolistApp(
             val available =
                 AppUpdateManager.checkAtStartup(
                     context = context,
-                    networkEnabled = Settings.shared.checkForUpdates,
+                    networkEnabled = false,
                 )
             if (available == null) {
                 Settings.shared.updatePromptVersion = ""
@@ -670,7 +670,7 @@ fun MetrolistApp(
             // Hourly keeps nightly users current while staying far below GitHub's unauthenticated rate limit.
             while (true) {
                 delay(1.hours)
-                if (!Settings.shared.checkForUpdates) continue
+                continue
                 AppUpdateManager.checkAtStartup(context, networkEnabled = true)?.let { release ->
                     updateScope.launch {
                         AppUpdateManager.autoInstall(
